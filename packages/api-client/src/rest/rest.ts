@@ -122,13 +122,13 @@ export class RestClientImpl implements RestClient {
       throw new PlatformError(result.error)
     }
 
-    if (result.lookupMap !== undefined) {
+    if (result.lookupMap != null) {
       // We need to extract lookup map to document lookups
       for (const d of result) {
         if (d.$lookup !== undefined) {
           for (const [k, v] of Object.entries(d.$lookup)) {
             if (!Array.isArray(v)) {
-              ;(d as any).$lookup[k] = result.lookupMap[v]
+              ;(d as any).$lookup[k] = result.lookupMap[v] ?? null
             } else {
               ;(d as any).$lookup[k] = v.map((it) => result.lookupMap?.[it])
             }
